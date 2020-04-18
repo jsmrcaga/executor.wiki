@@ -132,3 +132,71 @@ let objs = [myobj1, myobj2, myobj3];
 
 MyModel.delete(objs).then().catch()
 ```
+
+
+#### `Model#createIndex(index, options)`
+
+Creates an index in your collection. `index` must be formatted as per the (reference)[https://mongodb.github.io/node-mongodb-native/3.6/api/Collection.html#createIndex].
+
+```js
+MyModel.createIndex({ name: 1 }).then().catch()
+```
+
+#### `Model#createIndexes(indexes, options={})`
+
+This method can be called in 2 ways:
+##### Bulk
+Calls [`Collection().createIndexes`](https://mongodb.github.io/node-mongodb-native/3.6/api/Collection.html#createIndexes)
+
+```js
+MyModel.createIndexes([i1, i2, i3], { bulk: true });
+```
+
+##### One-by-one
+Calls [`Collection().createIndex`](https://mongodb.github.io/node-mongodb-native/3.6/api/Collection.html#createIndex)
+```js
+MyModel.createIndexes([{ ...def1, options:{ ...options1 } }, { ...def2, options:{ ...options2 } }])
+```
+
+### Model Instance Methods
+
+#### `Model.save(options={})`
+
+Saves or updates a model in the collection
+
+```js
+const model = new MyModel({});
+
+model.save().then().catch()
+```
+
+#### `Model.update(data={})`
+
+Updates the reference of the model with the new data
+
+```js
+const model = new MyModel({ name: 'Plep' });
+
+model.update({ name: 'Plop' });
+console.assert(model.name === 'Plop');
+```
+
+#### `Model.delete(options={})`
+
+Delete a single model from the collection by setting `__deleted` to the current data
+
+```js
+const model = new MyModel({});
+
+model.delete().then().catch()
+```
+
+#### `Model.remove(options={})`
+
+Removes a single model from the collection. Equivalent to `hard-deletion`
+
+```js
+const model = new MyModel({});
+
+model.remove().then().catch()
+```
